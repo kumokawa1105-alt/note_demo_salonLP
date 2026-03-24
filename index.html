@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【初回3,000円】たるみ・むくみ改善！結果重視の小顔サロン「Lumière」</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    colors: {
+                        primary: '#d4a373', /* 上品なゴールド/ブラウン */
+                        secondary: '#e8c4c4', /* 柔らかいピンク */
+                        accent: '#ff6b6b', /* コンバージョン用レッド */
+                        base: '#fdfbfb', /* 背景色 */
+                        textMain: '#4a4a4a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbfb;
+            color: #4a4a4a;
+            line-height: 1.7;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center; /* 中央寄せに変更 */
+        }
+        .text-shadow {
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+        /* ぷるんとしたボタンアニメーション */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .btn-cv {
+            background: linear-gradient(to right, #00C300, #00E500); /* LINEカラーに変更 */
+            animation: pulse-soft 2s infinite;
+            box-shadow: 0 4px 15px rgba(0, 195, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-cv:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 195, 0, 0.6);
+            animation: none;
+        }
+        /* 波の装飾 */
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 40px;
+        }
+        /* モバイル用追従ボタン */
+        .fixed-bottom-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(5px);
+            padding: 10px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .fixed-bottom-cta.show {
+            transform: translateY(0);
+        }
+        /* よくある質問のアコーディオン */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-textMain">
+
+    <!-- 追従型CTA (JSでスクロール後に表示) -->
+    <div id="floating-cta" class="fixed-bottom-cta md:hidden">
+        <a href="#reservation" class="btn-cv w-full text-white font-bold py-3 px-4 rounded-full text-center flex flex-col items-center justify-center">
+            <span class="text-xs">通常1万円が今だけ70%OFF!</span>
+            <span class="text-lg"><i class="fa-brands fa-line text-xl mr-1"></i> 初回3,000円で予約する</span>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md fixed w-full top-0 z-40 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-serif text-2xl text-primary font-bold tracking-wider">
+                Lumière
+            </div>
+            <a href="#reservation" class="hidden md:inline-flex items-center gap-1 bg-[#00C300] text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-opacity-90 transition">
+                <i class="fa-brands fa-line text-lg"></i> LINE予約はこちら
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-20 md:pt-32 md:pb-32 lg:pt-40 lg:pb-40 hero-bg flex items-center min-h-[90vh] md:min-h-screen">
+        <div class="w-full max-w-6xl mx-auto px-4 relative z-10">
+            <!-- コンテンツコンテナ：画面中央に大きく配置 -->
+            <div class="bg-white/95 backdrop-blur-sm p-6 sm:p-8 md:p-12 lg:p-16 rounded-2xl w-full max-w-4xl mx-auto shadow-2xl border border-white/60 flex flex-col items-center text-center">
+                <div class="inline-block bg-accent text-white font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-4 md:mb-5">
+                    毎月先着10名様限定
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-serif font-bold text-gray-800 leading-tight mb-5 md:mb-7 text-shadow">
+                    「あれ、痩せた？」<br>
+                    周りが驚く<br><span class="text-primary text-4xl sm:text-5xl md:text-6xl lg:text-[64px]">スッキリ小顔</span>へ
+                </h1>
+                
+                <div class="bg-gray-50/90 p-4 md:p-5 rounded-xl mb-6 shadow-inner border border-gray-100 w-full max-w-2xl">
+                    <p class="text-base md:text-lg lg:text-xl font-bold text-gray-800 leading-relaxed">
+                        痛くない骨格・筋膜アプローチ。<br>
+                        たるみ・むくみを根本から改善し、<br>
+                        あなた本来の美しいフェイスラインを引き出します。
+                    </p>
+                </div>
+                
+                <div class="bg-secondary/10 p-4 md:p-6 rounded-xl border-2 border-secondary/30 mb-6 md:mb-8 text-center w-full max-w-2xl">
+                    <p class="text-sm md:text-base text-gray-700 font-bold mb-2">小顔・リフトアップ実感コース（60分）</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <span class="line-through text-gray-500 text-sm md:text-lg">通常 10,000円</span>
+                        <i class="fas fa-arrow-right text-primary text-lg md:text-xl"></i>
+                        <span class="text-accent font-bold text-4xl md:text-5xl lg:text-6xl">3,000<span class="text-lg md:text-xl lg:text-2xl font-sans">円</span></span>
+                    </div>
+                    <p class="text-[10px] md:text-xs text-gray-500 mt-2">※税込価格。無理な勧誘は一切ございません。</p>
+                </div>
+
+                <a href="#reservation" class="btn-cv block w-full max-w-2xl text-white font-bold py-4 md:py-5 rounded-full text-center text-lg md:text-xl lg:text-2xl shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-line text-2xl md:text-3xl"></i> 今すぐ初回3,000円で予約する
+                </a>
+            </div>
+        </div>
+        <!-- 波の装飾 -->
+        <div class="wave-bottom text-base">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.36,187.87,113.88c57.04-9.48,111.41-38.38,133.52-57.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Agitation (お悩み) Section -->
+    <section class="py-16 px-4 bg-base">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center font-serif text-2xl md:text-3xl font-bold mb-8">
+                こんな<span class="text-primary border-b-2 border-primary">お悩み</span>ありませんか？
+            </h2>
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border-t-4 border-primary relative">
+                <!-- 装飾アイコン -->
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white rounded-full p-2 shadow-sm">
+                    <img src="https://api.iconify.design/twemoji:face-with-peeking-eye.svg" class="w-10 h-10" alt="お悩み顔">
+                </div>
+                
+                <ul class="space-y-4 mt-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                        <span class="text-lg">朝起きると顔が<span class="font-bold text-accent">パンパンにむくんで</span>いる</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                        <span class="text-lg">写真に写った自分の<span class="font-bold text-accent">顔が大きく見えて</span>嫌だ</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                        <span class="text-lg">年齢とともに<span class="font-bold text-accent">フェイスラインがぼやけ</span>、たるみが気になる</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                        <span class="text-lg">エラ張りが気になって、髪で顔を隠してしまう</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-primary mt-1 mr-3 text-xl"></i>
+                        <span class="text-lg">小顔矯正には興味があるけど、<span class="font-bold text-accent">痛いのは絶対にイヤ！</span></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="text-center mt-10">
+                <i class="fas fa-caret-down text-4xl text-secondary animate-bounce"></i>
+                <p class="font-serif text-xl md:text-2xl font-bold text-gray-800 mt-2">
+                    そのお悩み、<span class="text-primary">Lumière（ルミエール）</span>にお任せください！
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 px-4 bg-secondary/10">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-center font-serif text-2xl md:text-3xl font-bold mb-12">
+                当サロンが選ばれる<span class="text-primary">3つの理由</span>
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg transform transition hover:-translate-y-2">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=600" alt="気持ちいい施術" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-primary font-bold text-xl mb-2 font-serif border-b border-gray-100 pb-2">
+                            <span class="text-3xl mr-1">01.</span> 眠れるほど心地よい
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">「痛くない」のに結果が出る</h3>
+                        <p class="text-sm text-gray-600">
+                            小顔矯正＝痛いというイメージを覆す、撫でるような優しいタッチの施術。筋肉の緊張を解きほぐし、リンパの流れを促進するため、リラックスして眠ってしまう方が続出しています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg transform transition hover:-translate-y-2">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=600" alt="ビフォーアフター" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-primary font-bold text-xl mb-2 font-serif border-b border-gray-100 pb-2">
+                            <span class="text-3xl mr-1">02.</span> 1回で実感
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">驚きのスッキリ感</h3>
+                        <p class="text-sm text-gray-600">
+                            施術前と後で、両手で顔を触っていただいた時の「小さくなってる！」という感動。むくみが取れて目鼻立ちがくっきりし、横顔のラインまで美しく整います。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg transform transition hover:-translate-y-2">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600" alt="持続力" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-primary font-bold text-xl mb-2 font-serif border-b border-gray-100 pb-2">
+                            <span class="text-3xl mr-1">03.</span> 骨格×筋膜アプローチ
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">効果が長持ちする根本改善</h3>
+                        <p class="text-sm text-gray-600">
+                            表面の皮膚だけでなく、土台となる骨格と筋膜にアプローチ。日常生活での癖を見抜き、正しい位置へと導くため、一時的ではない「戻りにくい小顔」を実現します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle Offer Banner -->
+    <section class="py-12 px-4 bg-white">
+        <div class="max-w-4xl mx-auto bg-gradient-to-br from-primary/10 to-secondary/20 rounded-3xl p-6 md:p-10 border-2 border-primary/20 text-center shadow-lg">
+            <h2 class="font-serif text-2xl md:text-3xl font-bold mb-4">
+                まずは一度、ご自身の顔でご体験ください
+            </h2>
+            <p class="mb-6 text-gray-700 font-medium">
+                「本当に痛くないの？」「私の顔でも変わるの？」<br class="hidden md:inline">
+                そんな不安をお持ちの方のために、特別な初回プランをご用意しました。
+            </p>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm max-w-lg mx-auto mb-6">
+                <p class="font-bold text-lg border-b border-dashed border-gray-300 pb-2 mb-4">
+                    小顔・リフトアップ実感コース（60分）
+                </p>
+                <div class="flex flex-col items-center">
+                    <p class="text-gray-500 mb-1">通常価格 10,000円 のところ</p>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-accent text-white px-3 py-1 rounded text-sm font-bold animate-pulse">70% OFF</span>
+                        <p class="text-5xl font-bold text-accent font-serif tracking-tighter">
+                            3,000<span class="text-xl text-gray-700 font-sans tracking-normal">円(税込)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm text-red-500 font-bold mb-6">
+                ※丁寧なカウンセリングを行うため、毎月【先着10名様】限定とさせていただいております。<br>
+                （今月は残りわずかです）
+            </p>
+
+            <a href="#reservation" class="btn-cv inline-flex items-center justify-center gap-2 w-full max-w-md text-white font-bold py-4 rounded-full text-center text-lg md:text-xl">
+                <i class="fa-brands fa-line text-2xl"></i> 限定価格で予約を確定する
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials (お客様の声) -->
+    <section class="py-16 px-4 bg-base">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-center font-serif text-2xl md:text-3xl font-bold mb-10">
+                喜びの声が続々と届いています！
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Voice 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 relative">
+                    <div class="absolute top-4 right-4 text-yellow-400 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-secondary/30 rounded-full flex items-center justify-center text-primary font-bold text-xl">
+                            M
+                        </div>
+                        <div>
+                            <p class="font-bold">M.K様（28歳・会社員）</p>
+                            <p class="text-xs text-gray-500">お悩み：むくみ、エラ張り</p>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-primary mb-2">「周りから『痩せた？』と聞かれました！」</h3>
+                    <p class="text-sm text-gray-700">
+                        小顔矯正は痛いイメージがあって怖かったのですが、こちらは本当に撫でられているだけのような心地よさで、気づいたら寝てしまっていました。終わって鏡を見てびっくり！フェイスラインがスッキリして、翌日会社で同僚に「痩せた？」と聞かれて大満足です。
+                    </p>
+                </div>
+
+                <!-- Voice 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 relative">
+                    <div class="absolute top-4 right-4 text-yellow-400 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-secondary/30 rounded-full flex items-center justify-center text-primary font-bold text-xl">
+                            Y
+                        </div>
+                        <div>
+                            <p class="font-bold">Y.A様（35歳・主婦）</p>
+                            <p class="text-xs text-gray-500">お悩み：たるみ、ほうれい線</p>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-primary mb-2">「年齢のせいと諦めなくてよかった」</h3>
+                    <p class="text-sm text-gray-700">
+                        30代半ばから顔のたるみが気になり、写真に写るのが嫌になっていました。一度の施術で目元がパッチリ開き、気になっていた頬の位置が高くなったのを実感！無理な勧誘もなく、スタッフさんも優しくて安心できました。これからも通い続けます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow (施術の流れ) -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center font-serif text-2xl md:text-3xl font-bold mb-10">
+                ご来店の流れ
+            </h2>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-secondary before:to-transparent">
+                
+                <!-- Step 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        1
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-base p-5 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-lg mb-1 text-primary">丁寧なカウンセリング</h3>
+                        <p class="text-sm text-gray-600">現在のお悩み、理想の輪郭、普段の生活習慣などをお伺いし、お顔が大きく見える原因を分析します。</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        2
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-base p-5 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-lg mb-1 text-primary">ビフォー確認（状態チェック）</h3>
+                        <p class="text-sm text-gray-600">鏡を見ながら、一緒にお顔の左右差やむくみの状態を確認し、施術のゴールを共有します。</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        3
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-base p-5 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-lg mb-1 text-primary">痛くない小顔矯正施術</h3>
+                        <p class="text-sm text-gray-600">デコルテから首、頭皮、お顔全体を優しくほぐし、骨格と筋膜を正しい位置へと誘導します。メイクをしたままでも可能です。</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        4
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-base p-5 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-lg mb-1 text-primary">アフター確認＆アドバイス</h3>
+                        <p class="text-sm text-gray-600">施術後のスッキリ感をご体感いただきます。ご自宅でできる簡単なセルフケアもお伝えします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 px-4 bg-secondary/10">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center font-serif text-2xl md:text-3xl font-bold mb-10">
+                よくあるご質問
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-gray-800">
+                        <span class="flex items-center gap-2">
+                            <span class="text-primary font-serif text-xl">Q.</span>
+                            本当に痛くないですか？
+                        </span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </span>
+                    </summary>
+                    <div class="p-5 pt-0 text-sm text-gray-600 border-t border-gray-50 mt-2">
+                        <span class="text-accent font-serif text-xl font-bold mr-2">A.</span>
+                        はい、全く痛くありません。骨を強く押し込むような施術ではなく、筋肉の緊張を優しく解きほぐす施術ですので、ほとんどのお客様が途中で眠ってしまわれます。安心してお越しください。
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-gray-800">
+                        <span class="flex items-center gap-2">
+                            <span class="text-primary font-serif text-xl">Q.</span>
+                            メイクをしたままでも施術を受けられますか？
+                        </span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </span>
+                    </summary>
+                    <div class="p-5 pt-0 text-sm text-gray-600 border-t border-gray-50 mt-2">
+                        <span class="text-accent font-serif text-xl font-bold mr-2">A.</span>
+                        はい、メイクをしたままで大丈夫です。お顔に直接強い摩擦をかけることはありません。ただ、少しメイクがヨレる場合がございますので、気になる方はお直しの道具をご持参ください（パウダールーム完備）。
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="bg-white rounded-lg shadow-sm border border-gray-100 group">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-gray-800">
+                        <span class="flex items-center gap-2">
+                            <span class="text-primary font-serif text-xl">Q.</span>
+                            無理な勧誘やコース契約を迫られませんか？
+                        </span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </span>
+                    </summary>
+                    <div class="p-5 pt-0 text-sm text-gray-600 border-t border-gray-50 mt-2">
+                        <span class="text-accent font-serif text-xl font-bold mr-2">A.</span>
+                        ご安心ください。当サロンでは無理な勧誘は一切行っておりません。お客様のお悩み解決に最適なプランはご提案させていただきますが、ご納得いただいた上でしか進めませんので、まずは初回体験でお気軽に効果をお試しください。
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA & Reservation Form Placeholder -->
+    <section id="reservation" class="py-16 px-4 bg-white relative pb-32 md:pb-16">
+        <div class="max-w-4xl mx-auto bg-primary text-white rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden">
+            <!-- bg pattern -->
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 20px 20px;"></div>
+            
+            <div class="relative z-10">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6">
+                    さあ、あなたも「理想の小顔」へ
+                </h2>
+                <p class="mb-8 text-lg">
+                    通常10,000円 → <span class="text-yellow-300 font-bold text-3xl mx-2">初回3,000円</span>
+                </p>
+                <div class="bg-white/10 p-4 rounded-xl inline-block mb-8 border border-white/30 backdrop-blur-sm">
+                    <p class="text-sm font-bold mb-1">【今月の初回枠】残りわずか</p>
+                    <p class="text-xs">※定員に達し次第、通常価格となります</p>
+                </div>
+
+                <!-- LINE誘導 -->
+                <div class="bg-white text-gray-800 p-8 rounded-2xl max-w-md mx-auto text-center shadow-lg">
+                    <h3 class="font-bold mb-4 text-xl">簡単1分・LINEで予約</h3>
+                    <p class="text-sm text-gray-600 mb-6">
+                        下記のボタンから当サロンの公式LINEを友だち追加し、トーク画面よりご希望の日時をお送りください。
+                    </p>
+                    
+                    <a href="https://line.me/R/ti/p/@dummy" target="_blank" class="btn-cv w-full text-white font-bold py-4 rounded-full text-center text-lg shadow-md flex items-center justify-center gap-2 mb-4">
+                        <i class="fa-brands fa-line text-2xl"></i> LINEで予約・お問い合わせ
+                    </a>
+                    
+                    <p class="text-xs text-gray-500">
+                        ※24時間受付中。メッセージ確認後、スタッフよりご返信いたします。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 px-4 text-center text-sm mb-16 md:mb-0">
+        <div class="max-w-3xl mx-auto">
+            <div class="font-serif text-2xl text-white font-bold tracking-wider mb-4">
+                Lumière
+            </div>
+            <p class="mb-2">小顔・骨格矯正サロン ルミエール</p>
+            <p class="mb-6">〒100-0000 東京都港区〇〇 1-2-3</p>
+            <div class="flex justify-center gap-4 mb-8">
+                <a href="#" class="hover:text-white transition">会社概要</a>
+                <a href="#" class="hover:text-white transition">特定商取引法に基づく表記</a>
+                <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+            </div>
+            <p>&copy; 2026 Kogao Salon Lumière. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- スクリプト -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // スムーススクロール
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // モバイル用追従ボタンの表示制御
+            const floatingCta = document.getElementById('floating-cta');
+            const heroSection = document.querySelector('section'); // 最初のセクション（ヒーロー）
+            
+            window.addEventListener('scroll', () => {
+                // ヒーローセクションを過ぎたら表示
+                if (window.scrollY > heroSection.offsetHeight) {
+                    floatingCta.classList.add('show');
+                } else {
+                    floatingCta.classList.remove('show');
+                }
+
+                // フッター付近（予約フォーム付近）に到達したら隠す
+                const reservationSection = document.getElementById('reservation');
+                const reservationTop = reservationSection.offsetTop;
+                if (window.scrollY + window.innerHeight > reservationTop + 200) {
+                    floatingCta.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
